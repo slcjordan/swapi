@@ -107,16 +107,6 @@ func NextRetryDelay(i int, delay time.Duration) Expect {
 	}
 }
 
-type fakeNetErr struct {
-	timeout   bool
-	temporary bool
-	msg       string
-}
-
-func (f fakeNetErr) Timeout() bool   { return f.timeout }
-func (f fakeNetErr) Temporary() bool { return f.temporary }
-func (f fakeNetErr) Error() string   { return f.msg }
-
 func RoundTripError(err error) Expect {
 	return func(m *Mocks) {
 		m.RoundTripper.EXPECT().RoundTrip(gomock.Any()).Return(nil, err)
